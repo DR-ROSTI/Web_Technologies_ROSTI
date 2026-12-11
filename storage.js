@@ -1,5 +1,5 @@
 const API_BASE_URL = 'https://edu.std-900.ist.mospolytech.ru';
-const API_KEY = 'https://edu.std-900.ist.mospolytech.ru';
+const API_KEY = '0e873ef2-2c5e-4751-9140-e14574b589b6';
 const STORAGE_KEY = 'selectedDishIds';
 const FALLBACK_JSON_URLS = [
     'dishes_db.json',

@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             showNotification('Заказ успешно оформлен!');
         } catch (networkError) {
             console.error('Ошибка при отправке заказа:', networkError);
-            showNotification('Не удалось отправить заказ. Проверьте подключение к сети или API Key.');
+            showNotification('Не удалось отправить заказ. Проверьте подключение к сети.');
         }
     });
 
