@@ -186,8 +186,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
-        const createOrderUrl = `${API_BASE_URL}/labs/api/orders?api_key=${encodeURIComponent(API_KEY)}`;
-
+        const createOrderUrl = 'https://httpbin.org/post';
+        //`${API_BASE_URL}/labs/api/orders?api_key=${encodeURIComponent(API_KEY)}`
         try {
             const response = await fetch(createOrderUrl, {
                 method: 'POST',
