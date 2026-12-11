@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Сбор заказа</title>
+    <title>Сбор заказа — Рог изобилия</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -17,6 +17,7 @@
         <nav>
             <a href="index.html">О нас</a>
             <a href="make_a_lunch.html" class="active">Собрать ланч</a>
+            <a href="checkout.html">Оформить заказ</a>
             <a href="orders">Заказы</a>
             <a href="#contacts">Контакты</a>
             <a href="login.html">Войти</a>
@@ -105,6 +106,7 @@
                 </div>
             </div>
         </section>
+
         <section class="menu-category">
             <h2>Выберите суп</h2>
             <div class="filters">
@@ -114,6 +116,7 @@
             </div>
             <div class="dishes-grid" id="soups-grid"></div>
         </section>
+
         <section class="menu-category">
             <h2>Выберите главное блюдо</h2>
             <div class="filters">
@@ -123,6 +126,7 @@
             </div>
             <div class="dishes-grid" id="main-dishes-grid"></div>
         </section>
+
         <section class="menu-category">
             <h2>Выберите салат или стартер</h2>
             <div class="filters">
@@ -132,6 +136,7 @@
             </div>
             <div class="dishes-grid" id="salads-grid"></div>
         </section>
+
         <section class="menu-category">
             <h2>Выберите напиток</h2>
             <div class="filters">
@@ -140,6 +145,7 @@
             </div>
             <div class="dishes-grid" id="drinks-grid"></div>
         </section>
+
         <section class="menu-category">
             <h2>Выберите десерт</h2>
             <div class="filters">
@@ -149,85 +155,24 @@
             </div>
             <div class="dishes-grid" id="desserts-grid"></div>
         </section>
-        <section class="order-section">
-            <h2 class="order-title">Сделать заказ</h2>
-            <form action="https://httpbin.org/post" method="POST" class="order-form" id="order-form">
-                <div class="order-col">
-                    <h3>Ваш заказ</h3>
-                    <input type="hidden" name="soup" id="hidden-soup" value="">
-                    <input type="hidden" name="main-dish" id="hidden-main-dish" value="">
-                    <input type="hidden" name="salad" id="hidden-salad" value="">
-                    <input type="hidden" name="drink" id="hidden-drink" value="">
-                    <input type="hidden" name="dessert" id="hidden-dessert" value="">
-                    <p id="nothing-selected" class="nothing-selected">Ничего не выбрано</p>
-                    <div id="order-summary" class="order-summary" style="display: none;">
-                        <div class="order-item">
-                            <p class="order-category-title">Суп</p>
-                            <p id="order-soup-text" class="order-dish-text">Блюдо не выбрано</p>
-                        </div>
-                        <div class="order-item">
-                            <p class="order-category-title">Главное блюдо</p>
-                            <p id="order-main-text" class="order-dish-text">Блюдо не выбрано</p>
-                        </div>
-                        <div class="order-item">
-                            <p class="order-category-title">Салат/стартер</p>
-                            <p id="order-salad-text" class="order-dish-text">Блюдо не выбрано</p>
-                        </div>
-                        <div class="order-item">
-                            <p class="order-category-title">Напиток</p>
-                            <p id="order-drink-text" class="order-dish-text">Напиток не выбран</p>
-                        </div>
-                        <div class="order-item">
-                            <p class="order-category-title">Десерт</p>
-                            <p id="order-dessert-text" class="order-dish-text">Десерт не выбран</p>
-                        </div>
-                        <div class="order-item total-cost-block" id="total-cost-block">
-                            <p class="order-category-title">Стоимость заказа</p>
-                            <p id="order-total-price" class="order-total-price">0₽</p>
-                        </div>
-                    </div>
 
-                    <label for="comments" class="comments-label">Комментарии к заказу</label>
-                    <textarea name="comments" id="comments" rows="4"></textarea>
-                </div>
-
-                <div class="order-col">
-                    <h3>Ваши данные</h3>
-                    <label for="username">Имя</label>
-                    <input type="text" id="username" name="name" required>
-                    <label for="useremail">Email</label>
-                    <input type="email" id="useremail" name="email" required>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="subscribe" checked> Получать информацию о скидках и акциях
-                    </label>
-                    <label for="userphone">Номер телефона</label>
-                    <input type="tel" id="userphone" name="phone" required>
-                    <label for="useraddress">Адрес доставки</label>
-                    <input type="text" id="useraddress" name="address" required>
-                    <p class="hint">Доставка осуществляется только по Москве</p>
-                    <fieldset class="delivery-fieldset">
-                        <legend>Время доставки:</legend>
-                        <label class="radio-label">
-                            <input type="radio" name="delivery_type" value="asap" required checked> Как можно скорее
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="delivery_type" value="by_time"> К указанному времени
-                        </label>
-                    </fieldset>
-                    <label for="delivery_time">Укажите время доставки</label>
-                    <input type="time" id="delivery_time" name="delivery_time" lang="ru-RU" min="07:00" max="23:00" step="300" disabled>
-                    <p class="hint">Доступное время доставки с 7:00 до 23:00</p>
-                    <div class="form-buttons">
-                        <button type="reset" class="reset-btn">Сбросить</button>
-                        <button type="submit" class="submit-btn">Отправить</button>
-                    </div>
-                </div>
-            </form>
-        </section>
+        <div id="sticky-order-bar" class="sticky-order-bar" style="display: none;">
+            <div class="sticky-order-info">
+                <span class="sticky-order-label">Текущая стоимость заказа:</span>
+                <strong id="sticky-total-price" class="sticky-order-price">0₽</strong>
+                <span id="sticky-combo-hint" class="sticky-combo-hint"></span>
+            </div>
+            <a href="checkout.html" id="proceed-to-checkout-link" class="checkout-link disabled" aria-disabled="true">
+                Перейти к оформлению
+            </a>
+        </div>
     </main>
+
     <footer id="contacts">
         <p>Позвонить нам: <a href="tel:+70000000000">+7-000-000-00-00</a></p>
     </footer>
+
+    <script src="storage.js"></script>
     <script src="displayGenerate.js"></script>
     <script src="order.js"></script>
 </body>

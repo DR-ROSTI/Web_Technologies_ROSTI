@@ -1,27 +1,6 @@
 let dishes = [];
-const API_URL = 'https://raw.githubusercontent.com/DR-ROSTI/Web_Technologies_ROSTI/refs/heads/main/dishes_db.json';
 
-async function loadDishes() {
-    try {
-        const response = await fetch(API_URL);
-        if (!response.ok) {
-            throw new Error(`Ошибка HTTP: ${response.status}`);
-        }
-        const data = await response.json();
-
-        dishes = data.dishes.map(dish => ({
-            ...dish,
-            category: dish.category === 'main-course' ? 'main-dish' : dish.category
-        }));
-    } catch (error) {
-        console.error('Не удалось загрузить блюда:', error);
-    }
-}
-document.addEventListener('DOMContentLoaded', async () => {
-    await loadDishes();
-
-    dishes.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
-
+function renderAllDishes(dishesList) {
     const grids = {
         'soup': document.getElementById('soups-grid'),
         'main-dish': document.getElementById('main-dishes-grid'),
@@ -30,10 +9,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         'dessert': document.getElementById('desserts-grid')
     };
 
-    function createDishCard(dish) {
+    Object.values(grids).forEach(grid => {
+        if (grid) grid.innerHTML = '';
+    });
+
+    const sorted = [...dishesList].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+
+    sorted.forEach(dish => {
+        const targetGrid = grids[dish.category];
+        if (!targetGrid) return;
+
         const card = document.createElement('div');
         card.classList.add('dish-card');
-        card.setAttribute('data-dish', dish.keyword);
+        card.setAttribute('data-dish-id', String(dish.id));
+        card.setAttribute('data-dish', dish.keyword || '');
         card.setAttribute('data-kind', dish.kind);
         card.innerHTML = `
             <img src="${dish.image}" alt="${dish.name}">
@@ -42,17 +31,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             <p class="weight">${dish.count}</p>
             <button type="button">Добавить</button>
         `;
-        return card;
-    }
-
-    dishes.forEach((dish) => {
-        const targetGrid = grids[dish.category];
-        if (targetGrid) {
-            const cardElement = createDishCard(dish);
-            targetGrid.appendChild(cardElement);
-        }
+        targetGrid.appendChild(card);
     });
+}
 
+function initCategoryFilters() {
     const filterContainers = document.querySelectorAll('.filters');
     filterContainers.forEach(container => {
         container.addEventListener('click', (event) => {
@@ -64,6 +47,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const allCards = grid.querySelectorAll('.dish-card');
             const allButtons = container.querySelectorAll('.filter-btn');
             const isAlreadyActive = clickedBtn.classList.contains('active');
+
             allButtons.forEach(btn => btn.classList.remove('active'));
 
             if (isAlreadyActive) {
@@ -74,13 +58,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                 clickedBtn.classList.add('active');
                 const selectedKind = clickedBtn.getAttribute('data-kind');
                 allCards.forEach(card => {
-                    if (card.getAttribute('data-kind') === selectedKind) {
-                        card.style.display = '';
-                    } else {
-                        card.style.display = 'none';
-                    }
+                    card.style.display = card.getAttribute('data-kind') === selectedKind ? '' : 'none';
                 });
             }
         });
     });
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        dishes = await fetchAllDishes();
+        renderAllDishes(dishes);
+        initCategoryFilters();
+        document.dispatchEvent(new CustomEvent('dishes:loaded', { detail: { dishes } }));
+    } catch (error) {
+        console.error('Не удалось загрузить блюда:', error);
+        showNotification('Не удалось загрузить меню. Попробуйте обновить страницу позже.');
+    }
 });

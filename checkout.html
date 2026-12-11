@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформить заказ — Рог изобилия</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lunch.css">
+</head>
+<body>
+    <header>
+        <h1><img src="images/logo.jpg" alt="Логотип компании" class="logo">Рог изобилия</h1>
+        <nav>
+            <a href="index.html">О нас</a>
+            <a href="make_a_lunch.html">Собрать ланч</a>
+            <a href="checkout.html" class="active">Оформить заказ</a>
+            <a href="orders">Заказы</a>
+            <a href="#contacts">Контакты</a>
+            <a href="login.html">Войти</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="order-composition-section">
+            <h2>Состав заказа</h2>
+            <div id="empty-order-message" class="empty-order-message" style="display: none;">
+                Ничего не выбрано. Чтобы добавить блюда в заказ, перейдите на страницу
+                <a href="make_a_lunch.html" class="inline-link">Собрать ланч</a>.
+            </div>
+            <div id="checkout-dishes-grid" class="dishes-grid"></div>
+        </section>
+
+        <section class="order-section">
+            <h2 class="order-title">Оформление заказа</h2>
+            <form id="checkout-form" class="order-form" novalidate>
+                <div class="order-col">
+                    <h3>Ваш заказ</h3>
+
+                    <div id="order-summary" class="order-summary">
+                        <div class="order-item">
+                            <p class="order-category-title">Суп</p>
+                            <p id="summary-soup" class="order-dish-text">Не выбран</p>
+                        </div>
+                        <div class="order-item">
+                            <p class="order-category-title">Главное блюдо</p>
+                            <p id="summary-main-dish" class="order-dish-text">Не выбрано</p>
+                        </div>
+                        <div class="order-item">
+                            <p class="order-category-title">Салат/стартер</p>
+                            <p id="summary-salad" class="order-dish-text">Не выбран</p>
+                        </div>
+                        <div class="order-item">
+                            <p class="order-category-title">Напиток</p>
+                            <p id="summary-drink" class="order-dish-text">Не выбран</p>
+                        </div>
+                        <div class="order-item">
+                            <p class="order-category-title">Десерт</p>
+                            <p id="summary-dessert" class="order-dish-text">Не выбран</p>
+                        </div>
+                        <div class="order-item total-cost-block">
+                            <p class="order-category-title">Стоимость заказа</p>
+                            <p id="summary-total-price" class="order-total-price">0₽</p>
+                        </div>
+                    </div>
+
+                    <label for="comments" class="comments-label">Комментарии к заказу</label>
+                    <textarea name="comment" id="comments" rows="4"></textarea>
+                </div>
+
+                <div class="order-col">
+                    <h3>Ваши данные</h3>
+                    <label for="username">Имя</label>
+                    <input type="text" id="username" name="full_name" required>
+
+                    <label for="useremail">Email</label>
+                    <input type="email" id="useremail" name="email" required>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="subscribe" name="subscribe" checked>
+                        Получать информацию о скидках и акциях
+                    </label>
+
+                    <label for="userphone">Номер телефона</label>
+                    <input type="tel" id="userphone" name="phone" required>
+
+                    <label for="useraddress">Адрес доставки</label>
+                    <input type="text" id="useraddress" name="delivery_address" required>
+                    <p class="hint">Доставка осуществляется только по Москве</p>
+
+                    <fieldset class="delivery-fieldset">
+                        <legend>Время доставки:</legend>
+                        <label class="radio-label">
+                            <input type="radio" name="delivery_type" value="now" required checked>
+                            Как можно скорее
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="delivery_type" value="by_time">
+                            К указанному времени
+                        </label>
+                    </fieldset>
+
+                    <label for="delivery_time">Укажите время доставки</label>
+                    <input type="time" id="delivery_time" name="delivery_time" lang="ru-RU" min="07:00" max="23:00" step="300" disabled>
+                    <p class="hint">Доступное время доставки с 7:00 до 23:00</p>
+
+                    <div class="form-buttons">
+                        <button type="reset" class="reset-btn">Сбросить</button>
+                        <button type="submit" class="submit-btn">Отправить</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer id="contacts">
+        <p>Позвонить нам: <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+    </footer>
+
+    <script src="storage.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>
