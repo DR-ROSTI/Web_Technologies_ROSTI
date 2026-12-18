@@ -1,0 +1,456 @@
+.dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.dish-card {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    background-color: white;
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+    border: 2px solid transparent; 
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.dish-card:hover,
+.dish-card.selected {
+    border: 2px solid tomato;
+}
+
+.dish-card:hover button,
+.dish-card.selected button {
+    background-color: #dcd9d4;
+}
+
+.dish-card img {
+    width: 100%;
+    border-radius: 35px;
+}
+
+.dish-card .price, .dish-card .name {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.dish-card .weight {
+    color: gray;
+    margin-bottom: 20px;
+}
+
+.dish-card button {
+    background-color: #f1eee9;
+    padding: 10px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin-top: auto;
+}
+
+.order-title {
+    text-align: center;
+}
+
+.order-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background-color: #fcfcfc;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.order-form div {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.order-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.order-col h3 {
+    font-size: 22px;
+    font-weight: normal;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.nothing-selected {
+    font-weight: bold;
+    font-size: 18px;
+    margin: 10px 0 20px 0;
+}
+
+.order-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.order-item p {
+    margin: 3px 0;
+}
+
+.order-category-title {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.order-dish-text {
+    font-size: 16px;
+}
+
+.order-total-price {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.order-col label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.comments-label {
+    font-weight: normal !important;
+    margin-top: 15px !important;
+}
+
+.checkbox-label,
+.radio-label {
+    font-weight: normal !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px !important;
+    cursor: pointer;
+}
+
+.delivery-fieldset {
+    border: none;
+    padding: 0;
+    margin: 10px 0 5px 0;
+}
+
+.delivery-fieldset legend {
+    font-weight: bold;
+    margin-bottom: 5px;
+    padding: 0;
+}
+
+.order-col input[type="text"],
+.order-col input[type="email"],
+.order-col input[type="tel"],
+.order-col input[type="time"],
+.order-col select,
+.order-col textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.hint {
+    font-size: 12px;
+    font-style: italic;
+    color: gray;
+    margin: 0 0 5px 0;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px !important;
+}
+
+.reset-btn, .order-form .submit-btn {
+    flex: 1;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.reset-btn {
+    background-color: white;
+    color: #333;
+    border: 1px solid #333;
+    transition: background-color 0.3s;
+}
+
+.reset-btn:hover {
+    background-color: #f1eee9;
+}
+
+@media (max-width: 800px) {
+    .dishes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-category h2 {
+        text-align: center;
+    }
+    .dishes-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .order-form {
+        grid-template-columns: 1fr;
+    }
+    .filters { 
+        justify-content: center; 
+    }
+}
+
+.order-col input:disabled {
+    background-color: #e9e9e9;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.filter-btn {
+    background-color: transparent;
+    border: none;
+    color: #1d6b41;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 8px 14px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+    background-color: #e6f4ea;
+}
+
+.filter-btn.active {
+    background-color: #c9ead4;
+    color: #0f4c2a;
+    font-weight: bold;
+}
+
+.combo-section {
+    margin-bottom: 20px;
+}
+
+.combo-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.combo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px 20px;
+    padding: 0;
+}
+
+.combo-option {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+}
+
+.combo-dish {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+}
+
+.combo-dish img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    margin-bottom: 8px;
+    transition: transform 0.3s ease;
+}
+
+.combo-dish img:hover {
+    transform: translateY(-8px) scale(1.15);
+}
+
+.combo-caption {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.combo-subcaption {
+    font-size: 12px;
+    font-style: italic;
+    margin: 3px 0 0 0;
+    color: #333;
+}
+
+@media (max-width: 800px) {
+    .combo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .combo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.notification-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.notification-box {
+    background-color: #ffffff;
+    border: 1px solid #333333;
+    padding: 40px 35px;
+    max-width: 420px;
+    width: 90%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+     gap: 25px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.notification-text {
+    font-size: 18px;
+    margin: 0;
+    color: #000;
+}
+
+.notification-btn {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    border-radius: 12px;
+    padding: 8px 28px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.notification-btn:hover {
+    background-color: tomato;
+    color: #ffffff;
+    border-color: tomato;
+}
+
+.sticky-order-bar {
+    position: sticky;
+    bottom: 16px;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background-color: #ffffff;
+    border: 2px solid #6B8E23;
+    border-radius: 14px;
+    padding: 14px 20px;
+    margin-top: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.sticky-order-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.sticky-order-price {
+    font-size: 22px;
+    color: #111;
+}
+
+.sticky-combo-hint {
+    font-size: 14px;
+    color: #555;
+    font-style: italic;
+}
+
+.checkout-link {
+    background-color: #4682B4;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    white-space: nowrap;
+    margin-right: 0;
+    transition: background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.checkout-link:hover {
+    background-color: #315f86;
+    color: #ffffff;
+}
+
+.checkout-link.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.empty-order-message {
+    font-size: 18px;
+    padding: 20px;
+    background-color: #fcfcfc;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+}
+
+.inline-link {
+    color: #4682B4;
+    text-decoration: underline;
+    margin-right: 0;
+}
+
+.remove-dish-btn:hover {
+    background-color: #ffd6cf !important;
+    color: #8b1e0e;
+}

@@ -1,0 +1,84 @@
+body {
+    font-family: "Tinos", serif;
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #ffffff 0%, #f5f8f0 100%);
+}
+
+.hero-image {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+}
+
+.bg-olive-soft {
+    background-color: rgba(107, 142, 35, 0.14);
+}
+
+.text-olive {
+    color: #55721b;
+}
+
+.btn-olive {
+    background-color: #6B8E23;
+    border-color: #6B8E23;
+    color: #ffffff;
+}
+
+.btn-olive:hover {
+    background-color: #55721b;
+    border-color: #55721b;
+    color: #ffffff;
+}
+
+.btn-sea {
+    background-color: #4682B4;
+    border-color: #4682B4;
+    color: #ffffff;
+}
+
+.btn-sea:hover {
+    background-color: #315f86;
+    border-color: #315f86;
+    color: #ffffff;
+}
+
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: rgba(107, 142, 35, 0.14);
+    color: #55721b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+.cta-section {
+    background: linear-gradient(135deg, #6B8E23 0%, #4682B4 100%);
+}
+
+.contact-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-color: rgba(70, 130, 180, 0.14);
+    color: #315f86;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.feedback-card {
+    border-top: 4px solid #6B8E23 !important;
+}

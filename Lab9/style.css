@@ -1,0 +1,270 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Tinos", sans-serif;
+    background-image: url('images/bg_left.png'), url('images/bg_right.png');
+    background-position: left top, right top;
+    background-repeat: no-repeat, no-repeat;
+    background-size: 20% auto, 20% auto;
+    background-color: lightgray;
+    background-attachment: fixed;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}   
+
+main {
+    background-color: white;
+    max-width: 800px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    flex-grow: 1; 
+    width: 100%;
+}
+
+
+header{
+    background-image: url('images/header_bg2.jpg');
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+header h1{
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+nav {
+    display: flex;
+    gap: 15px; 
+    flex-wrap: wrap;
+    margin: 0 auto;
+    padding: 20px;
+    max-width: 800px;
+}
+
+nav a.active {
+    color: tomato
+}
+
+div, main, section {
+    margin: 0 auto;
+    padding: 20px;
+    max-width: 800px;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    vertical-align: middle;
+    margin-right: 30px;
+}
+
+h1{
+    
+    font-size: 50px;
+    font-weight: bold;
+    color: #ffffff;
+    -webkit-text-stroke: 1.2px black;
+}
+
+header a{
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: lighter;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #111;
+}
+
+p, li{
+    font-size: 16px;
+    font-weight: normal;
+    color: #000;
+}
+
+img{
+    width: 100%;
+    height: auto;
+}
+
+a{
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 18px;
+    color: #333;
+    margin-right: 15px;
+}
+
+a:hover {
+    color: cornflowerblue;
+}
+
+table{
+    border-collapse: collapse;
+    width: 100%;
+    text-align: center;
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 15px;
+}
+
+footer {
+    background-color: black;
+    color: white;
+    text-align: left;
+    width: 100%;
+
+    
+}
+
+footer a {
+    color: white;
+}
+
+footer p {
+    color: white;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.mediterranean-form {
+    background-color: #fcfcfc;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid #6B8E23;
+    max-width: 600px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group select,
+.form-group textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: "Tinos", sans-serif;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #6B8E23;
+    box-shadow: 0 0 5px rgba(107, 142, 35, 0.3);
+}
+
+.radio-group, .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: normal;
+}
+
+.radio-group label {
+    margin-bottom: 0;
+}
+
+.submit-btn {
+    background-color: #4682B4;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background-color: #315f86;
+}
+
+.auth-page {
+    background-image: url('images/auth_bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-container {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+@media (max-width: 800px) {
+    nav {
+        justify-content: space-between;
+    }
+    #about img {
+        width: 500px;
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        text-align: center;
+    }
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+    nav a {
+        font-size: 22px;
+    }
+    #about img {
+        width: 100%;
+    }
+    table {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 400px) {
+    table {
+        font-size: 12px;
+    }
+}

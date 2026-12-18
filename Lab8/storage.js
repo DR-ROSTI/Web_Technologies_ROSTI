@@ -1,10 +1,10 @@
 const API_BASE_URL = 'https://edu.std-900.ist.mospolytech.ru';
 const API_KEY = '0e873ef2-2c5e-4751-9140-e14574b589b6';
-const STORAGE_KEY = 'selectedDishIds';
+const STORAGE_KEY = 'selectedDishIds_8';
 const FALLBACK_JSON_URLS = [
     'dishes_db.json',
     'dishes.db.json',
-    'https://raw.githubusercontent.com/DR-ROSTI/Web_Technologies_ROSTI/refs/heads/main/dishes_db.json'
+    'https://raw.githubusercontent.com/DR-ROSTI/Web_Technologies_ROSTI/refs/heads/main/Lab8/dishes_db.json'
 ];
 
 function getSavedDishIds() {
