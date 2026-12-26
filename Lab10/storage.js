@@ -4,7 +4,7 @@ const STORAGE_KEY = 'selectedDishIds_10';
 const FALLBACK_JSON_URLS = [
     'dishes_db.json',
     'dishes.db.json',
-    'https://raw.githubusercontent.com/DR-ROSTI/Web_Technologies_ROSTI/refs/heads/main/Lab10/dishes_db.json'
+    'https://raw.githubusercontent.com/DR-ROSTI/Web_Technologies_ROSTI/refs/heads/main/Lab9/dishes_db.json'
 ];
 
 function getSavedDishIds() {
@@ -42,11 +42,21 @@ function normalizeDishesList(rawDishes) {
     }));
 }
 
+async function fetchWithTimeout(url, timeoutMs = 2000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        return await fetch(url, { signal: controller.signal });
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 async function fetchAllDishes() {
     const apiEndpoint = `${API_BASE_URL}/labs/api/dishes?api_key=${encodeURIComponent(API_KEY)}`;
 
     try {
-        const response = await fetch(apiEndpoint);
+        const response = await fetchWithTimeout(apiEndpoint, 2000);
         if (response.ok) {
             const data = await response.json();
             const list = Array.isArray(data) ? data : data.dishes;
@@ -55,12 +65,12 @@ async function fetchAllDishes() {
             }
         }
     } catch (err) {
-        console.warn('API блюд недоступно, пробуем резервный JSON:', err);
+        console.warn('API блюд недоступно или превышен таймаут, используем резервный JSON:', err);
     }
 
     for (const url of FALLBACK_JSON_URLS) {
         try {
-            const res = await fetch(url);
+            const res = await fetchWithTimeout(url, 3000);
             if (!res.ok) continue;
             const jsonData = await res.json();
             const list = Array.isArray(jsonData) ? jsonData : jsonData.dishes;

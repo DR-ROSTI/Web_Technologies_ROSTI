@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', async () => {
+    const ORDERS_STORAGE_KEY = 'savedOrders_lab10';
     const tbody = document.getElementById('orders-tbody');
     const ordersTable = document.getElementById('orders-table');
     const emptyMsg = document.getElementById('orders-empty-msg');
@@ -10,9 +11,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     const editTimeInput = document.getElementById('edit-delivery-time');
     const deleteModal = document.getElementById('delete-modal');
     const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
     let dishesMap = new Map();
     let ordersList = [];
     let activeOrderId = null;
+    let isOfflineMode = false;
 
     const DISH_FIELDS = [
         { key: 'soup_id', label: 'Суп' },
@@ -37,6 +40,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         return 'Как можно скорее (с 7:00 до 23:00)';
     }
 
+
+    function isOrderEditable(order) {
+        if (!order.created_at) return false;
+        const orderDate = new Date(order.created_at);
+        const now = new Date();
+        return (
+            orderDate.getFullYear() === now.getFullYear() &&
+            orderDate.getMonth() === now.getMonth() &&
+            orderDate.getDate() === now.getDate()
+        );
+    }
+
     function getOrderDishes(order) {
         return DISH_FIELDS
             .map(field => {
@@ -51,6 +66,66 @@ document.addEventListener('DOMContentLoaded', async () => {
     function getOrderTotal(order) {
         return getOrderDishes(order).reduce((sum, item) => sum + Number(item.dish.price || 0), 0);
     }
+
+
+    function createDemoOrders() {
+        const now = new Date();
+        const yesterday = new Date(now);
+        yesterday.setDate(now.getDate() - 1);
+
+        return [
+            {
+                id: 1001,
+                created_at: now.toISOString(),
+                full_name: 'Иванов Иван Иванович',
+                email: 'ivanov@example.ru',
+                phone: '+79991234567',
+                delivery_address: 'г. Москва, ул. Большая Семёновская, д. 38',
+                delivery_type: 'by_time',
+                delivery_time: '18:30',
+                comment: 'Позвонить за 10 минут до прибытия (демо-заказ за сегодня)',
+                soup_id: 1,
+                main_course_id: 7,
+                salad_id: 16,
+                drink_id: 19,
+                dessert_id: 28
+            },
+            {
+                id: 1002,
+                created_at: yesterday.toISOString(),
+                full_name: 'Петров Пётр Петрович',
+                email: 'petrov@example.ru',
+                phone: '+79997654321',
+                delivery_address: 'г. Москва, ул. Автозаводская, д. 16',
+                delivery_type: 'now',
+                delivery_time: '',
+                comment: 'Вчерашний заказ — редактирование заблокировано',
+                main_course_id: 8,
+                drink_id: 22
+            }
+        ];
+    }
+
+    function getLocalOrders() {
+        try {
+            const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+            if (!raw) {
+                const demo = createDemoOrders();
+                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(demo));
+                return demo;
+            }
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            console.error('Ошибка чтения локальных заказов:', e);
+            return createDemoOrders();
+        }
+    }
+
+    function saveLocalOrders(list) {
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list));
+    }
+
 
     function openModal(modalEl) {
         modalEl.style.display = 'flex';
@@ -73,6 +148,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
+
     function renderOrdersTable() {
         tbody.innerHTML = '';
 
@@ -93,6 +169,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             const dishItems = getOrderDishes(order);
             const compositionText = dishItems.map(item => item.dish.name).join(', ') || '—';
             const total = getOrderTotal(order);
+            const editable = isOrderEditable(order);
+
+            const editBtnAttr = editable
+                ? `title="Редактировать"`
+                : `disabled title="Заказ уже закрыт, редактирование недоступно"`;
 
             const tr = document.createElement('tr');
             tr.innerHTML = `
@@ -106,7 +187,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <button type="button" class="icon-btn view-btn" title="Подробнее" data-id="${order.id}">
                             <i class="bi bi-eye"></i>
                         </button>
-                        <button type="button" class="icon-btn edit-btn" title="Редактировать" data-id="${order.id}">
+                        <button type="button" class="icon-btn edit-btn" ${editBtnAttr} data-id="${order.id}">
                             <i class="bi bi-pencil"></i>
                         </button>
                         <button type="button" class="icon-btn delete-btn" title="Удалить" data-id="${order.id}">
@@ -188,6 +269,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     function openEditModal(order) {
+        if (!isOrderEditable(order)) {
+            showNotification('Редактирование доступно только для заказов, оформленных сегодня.');
+            return;
+        }
+
         activeOrderId = order.id;
         document.getElementById('edit-created-at').textContent = formatDateTime(order.created_at);
         document.getElementById('edit-full-name').value = order.full_name || '';
@@ -218,7 +304,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     tbody.addEventListener('click', (event) => {
         const btn = event.target.closest('button[data-id]');
-        if (!btn) return;
+        if (!btn || btn.disabled) return;
 
         const orderId = Number(btn.getAttribute('data-id'));
         const order = ordersList.find(o => Number(o.id) === orderId);
@@ -228,6 +314,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (btn.classList.contains('edit-btn')) openEditModal(order);
         if (btn.classList.contains('delete-btn')) openDeleteModal(order);
     });
+
 
     editForm.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -251,6 +338,19 @@ document.addEventListener('DOMContentLoaded', async () => {
                 return;
             }
             payload.delivery_time = timeVal;
+        } else {
+            payload.delivery_time = '';
+        }
+
+        if (isOfflineMode) {
+            ordersList = ordersList.map(o =>
+                Number(o.id) === Number(activeOrderId) ? { ...o, ...payload } : o
+            );
+            saveLocalOrders(ordersList);
+            closeAllModals();
+            renderOrdersTable();
+            showNotification('Заказ успешно изменён (локальный режим)');
+            return;
         }
 
         const url = `${API_BASE_URL}/labs/api/orders/${activeOrderId}?api_key=${encodeURIComponent(API_KEY)}`;
@@ -280,8 +380,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
+
     confirmDeleteBtn.addEventListener('click', async () => {
         if (!activeOrderId) return;
+
+        if (isOfflineMode) {
+            ordersList = ordersList.filter(o => Number(o.id) !== Number(activeOrderId));
+            saveLocalOrders(ordersList);
+            closeAllModals();
+            renderOrdersTable();
+            showNotification('Заказ успешно удалён (локальный режим)');
+            return;
+        }
 
         const url = `${API_BASE_URL}/labs/api/orders/${activeOrderId}?api_key=${encodeURIComponent(API_KEY)}`;
 
@@ -304,28 +414,34 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    async function loadOrders() {
+    async function loadOrdersFromServer() {
         const url = `${API_BASE_URL}/labs/api/orders?api_key=${encodeURIComponent(API_KEY)}`;
         const response = await fetch(url);
         const data = await response.json().catch(() => ({}));
 
         if (!response.ok) {
-            throw new Error(data.error || `Ошибка загрузки заказов (HTTP ${response.status})`);
+            throw new Error(data.error || `HTTP ${response.status}`);
         }
         return Array.isArray(data) ? data : [];
     }
 
     try {
-        const [allDishes, orders] = await Promise.all([
-            fetchAllDishes(),
-            loadOrders()
-        ]);
+        const allDishes = await fetchAllDishes();
         dishesMap = new Map(allDishes.map(d => [Number(d.id), d]));
-        ordersList = orders;
-        renderOrdersTable();
-    } catch (error) {
-        console.error('Ошибка инициализации страницы заказов:', error);
-        renderOrdersTable();
-        showNotification(`Не удалось загрузить историю заказов: ${error.message}`);
+    } catch (dishErr) {
+        console.error('Не удалось загрузить справочник блюд:', dishErr);
+        showNotification('Не удалось загрузить меню для отображения состава заказов.');
     }
+
+    try {
+        ordersList = await loadOrdersFromServer();
+        isOfflineMode = false;
+    } catch (serverErr) {
+        console.warn('API заказов недоступен, включаем локальный режим (localStorage):', serverErr);
+        isOfflineMode = true;
+        ordersList = getLocalOrders();
+        showNotification('Сервер API недоступен — показаны локальные заказы из localStorage.');
+    }
+
+    renderOrdersTable();
 });

@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', async () => {
+    const ORDERS_STORAGE_KEY = 'savedOrders_lab9';
     const emptyMessageEl = document.getElementById('empty-order-message');
     const dishesGridEl = document.getElementById('checkout-dishes-grid');
 
@@ -25,31 +26,33 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     let loadedDishes = [];
 
-    async function loadSelectedDishesFromServer() {
-        const savedIds = getSavedDishIds();
-        if (savedIds.length === 0) {
-            loadedDishes = [];
-            return;
-        }
-
-        try {
-            const fetched = await Promise.all(
-                savedIds.map(async (id) => {
-                    try {
-                        return await fetchDishById(id);
-                    } catch (_) {
-                        const all = await fetchAllDishes();
-                        return all.find(d => Number(d.id) === Number(id)) || null;
-                    }
-                })
-            );
-            loadedDishes = fetched.filter(Boolean);
-        } catch (error) {
-            console.error('Ошибка загрузки выбранных блюд:', error);
-            showNotification('Не удалось загрузить данные о блюдах с сервера.');
-            loadedDishes = [];
-        }
+    function saveOrderLocally(payload) {
+        const existing = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+        existing.unshift({
+            id: Date.now(),
+            created_at: new Date().toISOString(),
+            ...payload
+        });
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existing));
     }
+
+    async function loadSelectedDishesFromServer() {
+    const savedIds = getSavedDishIds();
+    if (savedIds.length === 0) {
+        loadedDishes = [];
+        return;
+    }
+
+    try {
+        const all = await fetchAllDishes();
+        const savedSet = new Set(savedIds.map(Number));
+        loadedDishes = all.filter(d => savedSet.has(Number(d.id)));
+    } catch (error) {
+        console.error('Ошибка загрузки выбранных блюд:', error);
+        showNotification('Не удалось загрузить данные о блюдах.');
+        loadedDishes = [];
+    }
+}
 
     function renderCompositionCards() {
         dishesGridEl.innerHTML = '';
@@ -186,15 +189,19 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
-        const createOrderUrl = 'https://httpbin.org/post';
-        //`${API_BASE_URL}/labs/api/orders?api_key=${encodeURIComponent(API_KEY)}`
+        const formDataToSend = new FormData();
+        Object.entries(payload).forEach(([key, value]) => {
+            if (value !== undefined && value !== null && value !== '') {
+                formDataToSend.append(key, String(value));
+            }
+        });
+
+        const createOrderUrl = `${API_BASE_URL}/labs/api/orders?api_key=${encodeURIComponent(API_KEY)}`;
+
         try {
             const response = await fetch(createOrderUrl, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(payload)
+                body: formDataToSend
             });
 
             const resultData = await response.json().catch(() => ({}));
@@ -204,6 +211,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 showNotification(serverError);
                 return;
             }
+
             clearSavedDishIds();
             loadedDishes = [];
             checkoutForm.reset();
@@ -212,7 +220,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             showNotification('Заказ успешно оформлен!');
         } catch (networkError) {
             console.error('Ошибка при отправке заказа:', networkError);
-            showNotification('Не удалось отправить заказ. Проверьте подключение к сети.');
+            saveOrderLocally(payload);
+            clearSavedDishIds();
+            loadedDishes = [];
+            checkoutForm.reset();
+            renderCompositionCards();
+            updateOrderSummary();
+            showNotification('Сервер недоступен — заказ сохранён локально в историю заказов.');
         }
     });
 

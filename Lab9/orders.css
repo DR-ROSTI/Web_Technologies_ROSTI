@@ -242,3 +242,13 @@
         gap: 4px;
     }
 }
+
+.icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.icon-btn:disabled:hover {
+    background-color: transparent;
+    color: #333;
+}
